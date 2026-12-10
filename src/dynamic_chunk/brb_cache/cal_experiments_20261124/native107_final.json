@@ -1,0 +1,21 @@
+{
+ "schema": "native107_final_v1",
+ "model": "/root/work/huggingface/models--meta-llama--Llama-3.1-8B-Instruct",
+ "dtype_cal": "bfloat16",
+ "chunk_attention_mode": "flash_prefix_v2",
+ "beta_r_ms_per_tok": 0.00025418862913776773,
+ "b_ms_per_c_ctx": 5.711069294792962e-06,
+ "brb": 44.50806250407834,
+ "t0_ms": 31.944933522395516,
+ "a_ms_per_tok": 0.0570149347837131,
+ "floor_ms": 83.04,
+ "sources": {
+  "beta_b_brb": "appendix protocol replication (randomized grid, two-stage Theil-Sen)",
+  "t0_a": "fourcoef paired/sweep measurement (operational-range fit)",
+  "b_crosscheck_paired": 5.718855157775127e-06
+ },
+ "derived": {
+  "delta1_tok": 125674,
+  "delta2_tok": 9983
+ }
+}

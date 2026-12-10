@@ -1,0 +1,63 @@
+{
+ "schema": "native_fourcoef_v2",
+ "provenance": "calibrate_fourcoef.py on 107 gpu6, 2026-12-07, flash_prefix_v2, bf16, GMU 0.9, KV pool 206464 tok",
+ "model": "/root/work/huggingface/models--meta-llama--Llama-3.1-8B-Instruct",
+ "dtype": "bfloat16",
+ "chunk_attention_mode": "flash_prefix_v2",
+ "gpu": "NPU 6fb3b18c2c6b",
+ "n_gpu": 1,
+ "tp": 1,
+ "pp": 1,
+ "splitfuse_mask_mode": "direct_active_shape",
+ "design": {
+  "D_lo": 65536,
+  "D_hi": 122752,
+  "pair_cs": [
+   256,
+   512,
+   1024
+  ],
+  "n_pairs": 40,
+  "sweep_cs": [
+   512,
+   1024,
+   2048,
+   4096,
+   8192
+  ],
+  "sweep_reps": 10,
+  "d_sweep": 8192
+ },
+ "estimator": {
+  "beta_b": "paired D-difference, least squares over C",
+  "tau0_a_e": "c-sweep residual, full range 512-8192, quadratic in C (e*C^2 included)"
+ },
+ "beta_r_ms_per_tok": 0.0002614448,
+ "b_ms_per_c_ctx": 5.694644e-06,
+ "brb": 45.9106,
+ "beta_ci95": [
+  0.000247118,
+  0.000271142
+ ],
+ "b_ci95": [
+  5.68303e-06,
+  5.71326e-06
+ ],
+ "tau0_ms": 23.1278,
+ "a_ms_per_tok": 0.05757496,
+ "e_ms_per_c_sq": 2.948397e-06,
+ "e_over_b_half": 1.0355,
+ "floor_ms_at_min_c": 83.62,
+ "derived": {
+  "delta1_tok": 88462,
+  "delta1_ci95": [
+   77781,
+   97769
+  ]
+ },
+ "note": "brb and delta1 share the same beta. tau0 is range-dependent: full range 23.13 ms, C in [512,1024] 31.98 ms.",
+ "tau0_ci95": [
+  20.3161,
+  24.9681
+ ]
+}
